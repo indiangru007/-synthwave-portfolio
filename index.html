@@ -139,12 +139,12 @@
     /* Hide cursor on touch devices */
     @media (pointer: coarse) {
       body {
-        cursor: auto;
+        cursor: default !important;
       }
 
       .custom-cursor-dot,
       .custom-cursor-ring {
-        display: none;
+        display: none !important;
       }
     }
 
@@ -363,17 +363,18 @@
       left: 0;
       width: 100%;
       height: 100vh;
+      height: 100dvh;
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-                  transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-                  visibility 0.7s;
+        transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0.7s;
       will-change: transform, opacity;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
       overflow-y: auto;
+      padding: 80px 20px 40px 20px;
     }
 
     .slide.active {
@@ -386,6 +387,9 @@
     /* --- Slide Backgrounds (Fitted to 1920x1080) --- */
     #slide-hero {
       background: radial-gradient(circle at center, #13132d 0%, #0d0d1a 100%);
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
     }
 
     #slide-about {
@@ -420,14 +424,17 @@
     .slide.enter-from-bottom {
       transform: translateX(100%) scale(0.95);
     }
+
     .slide.enter-from-top {
       transform: translateX(-100%) scale(0.95);
     }
+
     .slide.exit-to-top {
       opacity: 0;
       visibility: hidden;
       transform: translateX(-40%) scale(0.9);
     }
+
     .slide.exit-to-bottom {
       opacity: 0;
       visibility: hidden;
@@ -1297,7 +1304,7 @@
 
     @media (max-width: 768px) {
       .section {
-        padding: 70px 20px;
+        padding: 20px 15px;
       }
 
       .section-title {
@@ -1426,306 +1433,313 @@
   <!-- SLIDE WRAPPER -->
   <div class="slide-wrapper">
 
-  <!-- SLIDE 0: HERO -->
-  <div class="slide active" data-slide-index="0" id="slide-hero">
-  <section id="hero">
-    <!-- Grid Horizon Floor -->
-    <div class="perspective-grid"></div>
+    <!-- SLIDE 0: HERO -->
+    <div class="slide active" data-slide-index="0" id="slide-hero">
+      <section id="hero">
+        <!-- Grid Horizon Floor -->
+        <div class="perspective-grid"></div>
 
-    <!-- Floating Antigravity Elements -->
-    <div class="floating-element" data-parallax-factor="35" style="left: 10%; top: 18%;">
-      <div class="floating-inner" style="animation-duration: 9s; animation-delay: -1s;">🎮</div>
-    </div>
-    <div class="floating-element" data-parallax-factor="20" style="right: 12%; top: 22%;">
-      <div class="floating-inner" style="animation-duration: 7s; animation-delay: -3s; color: var(--neon-pink);">⚡</div>
-    </div>
-    <div class="floating-element" data-parallax-factor="45" style="left: 8%; bottom: 25%;">
-      <div class="floating-inner" style="animation-duration: 11s; animation-delay: -5s; color: var(--neon-yellow);">✦
-      </div>
-    </div>
-    <div class="floating-element" data-parallax-factor="15" style="right: 18%; bottom: 35%;">
-      <div class="floating-inner" style="animation-duration: 13s; animation-delay: -2s;">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="1.8">
-          <circle cx="6" cy="6" r="3" />
-          <circle cx="18" cy="18" r="3" />
-          <line x1="9" y1="9" x2="15" y2="15" />
-          <circle cx="18" cy="6" r="1.5" fill="#00f0ff" />
-          <line x1="6" y1="9" x2="16.5" y2="6" />
-        </svg>
-      </div>
-    </div>
-    <div class="floating-element" data-parallax-factor="25" style="left: 30%; top: 12%;">
-      <div class="floating-inner" style="animation-duration: 6s; animation-delay: -4s; color: var(--neon-cyan);">✦</div>
-    </div>
-    <div class="floating-element" data-parallax-factor="30" style="right: 35%; bottom: 15%;">
-      <div class="floating-inner" style="animation-duration: 10s; animation-delay: -6s;">🎮</div>
-    </div>
-    <div class="floating-element" data-parallax-factor="40" style="left: 22%; bottom: 10%;">
-      <div class="floating-inner" style="animation-duration: 12s; animation-delay: -7s; color: var(--neon-pink);">⚡
-      </div>
-    </div>
-    <div class="floating-element" data-parallax-factor="18" style="right: 8%; top: 45%;">
-      <div class="floating-inner" style="animation-duration: 14s; animation-delay: -8s; color: var(--neon-yellow);">✦
-      </div>
-    </div>
-
-    <!-- Hero Content -->
-    <div class="hero-layout-container">
-      <div class="avatar-container clickable">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="sun-gradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ff2d78" />
-              <stop offset="100%" stop-color="#ffe045" />
-            </linearGradient>
-            <linearGradient id="bg-gradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0a0a16" />
-              <stop offset="100%" stop-color="#1d1d3a" />
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="50" r="50" fill="url(#bg-gradient)" />
-          <circle cx="20" cy="22" r="0.8" fill="#ffffff" opacity="0.8" />
-          <circle cx="38" cy="14" r="0.6" fill="#ffffff" opacity="0.6" />
-          <circle cx="76" cy="28" r="0.8" fill="#ffffff" opacity="0.9" />
-          <circle cx="84" cy="16" r="0.5" fill="#ffffff" opacity="0.5" />
-          <circle cx="50" cy="50" r="30" fill="url(#sun-gradient)" />
-          <!-- Sun slicing bars to emulate retro output horizontal stripes -->
-          <rect x="18" y="44" width="64" height="2" fill="#0d0d1a" />
-          <rect x="18" y="49" width="64" height="2.5" fill="#0d0d1a" />
-          <rect x="18" y="54.5" width="64" height="3.2" fill="#0d0d1a" />
-          <rect x="18" y="60.7" width="64" height="4" fill="#0d0d1a" />
-          <rect x="18" y="67.7" width="64" height="5" fill="#0d0d1a" />
-          <rect x="18" y="75.7" width="64" height="6.5" fill="#0d0d1a" />
-          <!-- Circuit Overlays -->
-          <path d="M15,84 L38,68 L62,68 L85,84" stroke="#00f0ff" stroke-width="1.2" fill="none" opacity="0.75" />
-          <circle cx="38" cy="68" r="1.8" fill="#00f0ff" />
-          <circle cx="62" cy="68" r="1.8" fill="#00f0ff" />
-          <path d="M50,15 L50,26" stroke="#00f0ff" stroke-width="1" opacity="0.4" />
-          <path d="M28,32 L40,44" stroke="#00f0ff" stroke-width="1" opacity="0.4" />
-          <path d="M72,32 L60,44" stroke="#00f0ff" stroke-width="1" opacity="0.4" />
-        </svg>
-      </div>
-
-      <div class="hero-text-container">
-        <h1 class="hero-name">GURUKIRUBAKAR.S</h1>
-        <div class="hero-subtitle">
-          <span id="typewriter-text"></span>
-          <span class="typewriter-cursor"></span>
+        <!-- Floating Antigravity Elements -->
+        <div class="floating-element" data-parallax-factor="35" style="left: 10%; top: 18%;">
+          <div class="floating-inner" style="animation-duration: 9s; animation-delay: -1s;">🎮</div>
+        </div>
+        <div class="floating-element" data-parallax-factor="20" style="right: 12%; top: 22%;">
+          <div class="floating-inner" style="animation-duration: 7s; animation-delay: -3s; color: var(--neon-pink);">⚡
+          </div>
+        </div>
+        <div class="floating-element" data-parallax-factor="45" style="left: 8%; bottom: 25%;">
+          <div class="floating-inner" style="animation-duration: 11s; animation-delay: -5s; color: var(--neon-yellow);">
+            ✦
+          </div>
+        </div>
+        <div class="floating-element" data-parallax-factor="15" style="right: 18%; bottom: 35%;">
+          <div class="floating-inner" style="animation-duration: 13s; animation-delay: -2s;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="1.8">
+              <circle cx="6" cy="6" r="3" />
+              <circle cx="18" cy="18" r="3" />
+              <line x1="9" y1="9" x2="15" y2="15" />
+              <circle cx="18" cy="6" r="1.5" fill="#00f0ff" />
+              <line x1="6" y1="9" x2="16.5" y2="6" />
+            </svg>
+          </div>
+        </div>
+        <div class="floating-element" data-parallax-factor="25" style="left: 30%; top: 12%;">
+          <div class="floating-inner" style="animation-duration: 6s; animation-delay: -4s; color: var(--neon-cyan);">✦
+          </div>
+        </div>
+        <div class="floating-element" data-parallax-factor="30" style="right: 35%; bottom: 15%;">
+          <div class="floating-inner" style="animation-duration: 10s; animation-delay: -6s;">🎮</div>
+        </div>
+        <div class="floating-element" data-parallax-factor="40" style="left: 22%; bottom: 10%;">
+          <div class="floating-inner" style="animation-duration: 12s; animation-delay: -7s; color: var(--neon-pink);">⚡
+          </div>
+        </div>
+        <div class="floating-element" data-parallax-factor="18" style="right: 8%; top: 45%;">
+          <div class="floating-inner" style="animation-duration: 14s; animation-delay: -8s; color: var(--neon-yellow);">
+            ✦
+          </div>
         </div>
 
-        <div class="hero-ctas">
-          <a href="#projects" class="btn btn-pink clickable">View Work</a>
-          <a href="#contact" class="btn btn-cyan-outline clickable">Hire Me</a>
-        </div>
-      </div>
-    </div>
-
-    <a href="#about" class="scroll-arrow clickable" aria-label="Scroll Down">
-      <i class="fa-solid fa-angle-down"></i>
-    </a>
-  </section>
-  </div>
-
-  <!-- SLIDE 1: ABOUT -->
-  <div class="slide" data-slide-index="1" id="slide-about">
-  <section id="about" class="section">
-    <h2 class="section-title">ABOUT ME</h2>
-    <div class="about-grid">
-      <!-- Left Side: Profile Info Card -->
-      <div class="profile-card">
-        <div class="avatar-container">
-          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="50" fill="#14142a" />
-            <circle cx="50" cy="50" r="30" fill="url(#sun-gradient)" />
-            <rect x="18" y="44" width="64" height="2" fill="#14142a" />
-            <rect x="18" y="49" width="64" height="2.5" fill="#14142a" />
-            <rect x="18" y="54.5" width="64" height="3.2" fill="#14142a" />
-            <rect x="18" y="60.7" width="64" height="4" fill="#14142a" />
-            <rect x="18" y="67.7" width="64" height="5" fill="#14142a" />
-            <path d="M20,80 L38,65 L62,65 L80,80" stroke="#00f0ff" stroke-width="1.2" fill="none" />
-            <circle cx="38" cy="65" r="1.5" fill="#00f0ff" />
-            <circle cx="62" cy="65" r="1.5" fill="#00f0ff" />
-          </svg>
-        </div>
-        <h3 class="profile-name">Gurukirubakar S</h3>
-        <span class="profile-role">EEE Student &amp; Dev</span>
-      </div>
-
-      <!-- Right Side: Bio and Skills -->
-      <div class="bio-container">
-        <p class="bio-text">
-          I am a college student pursuing EEE at SNS College of Technology. I am passionate about making video games
-          from the software side and creating CPUs and GPUs from the hardware side. Hire me for work and I'll make sure
-          to complete it at the finest and leave you satisfied.
-        </p>
-
-        <!-- Skills -->
-        <div class="skills-section">
-          <div>
-            <h4 class="skills-category-title"><span>■</span> Hard Skills</h4>
-            <div class="skills-grid">
-              <span class="skill-tag clickable"><i class="fa-brands fa-python" style="color: #4b8bbe;"></i>
-                Python</span>
-              <span class="skill-tag clickable"><i class="fa-brands fa-unity"></i> Unity</span>
-              <span class="skill-tag clickable"><i class="fa-solid fa-drafting-compass" style="color: #ff9f43;"></i>
-                CAD</span>
-              <span class="skill-tag clickable"><i class="fa-solid fa-brain" style="color: #9c27b0;"></i> Machine
-                Learning</span>
-              <span class="skill-tag clickable"><i class="fa-solid fa-palette" style="color: #e91e63;"></i> Arts</span>
-              <span class="skill-tag clickable"><i class="fa-solid fa-microchip" style="color: #4caf50;"></i>
-                R&amp;D</span>
-            </div>
+        <!-- Hero Content -->
+        <div class="hero-layout-container">
+          <div class="avatar-container clickable">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sun-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff2d78" />
+                  <stop offset="100%" stop-color="#ffe045" />
+                </linearGradient>
+                <linearGradient id="bg-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0a0a16" />
+                  <stop offset="100%" stop-color="#1d1d3a" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#bg-gradient)" />
+              <circle cx="20" cy="22" r="0.8" fill="#ffffff" opacity="0.8" />
+              <circle cx="38" cy="14" r="0.6" fill="#ffffff" opacity="0.6" />
+              <circle cx="76" cy="28" r="0.8" fill="#ffffff" opacity="0.9" />
+              <circle cx="84" cy="16" r="0.5" fill="#ffffff" opacity="0.5" />
+              <circle cx="50" cy="50" r="30" fill="url(#sun-gradient)" />
+              <!-- Sun slicing bars to emulate retro output horizontal stripes -->
+              <rect x="18" y="44" width="64" height="2" fill="#0d0d1a" />
+              <rect x="18" y="49" width="64" height="2.5" fill="#0d0d1a" />
+              <rect x="18" y="54.5" width="64" height="3.2" fill="#0d0d1a" />
+              <rect x="18" y="60.7" width="64" height="4" fill="#0d0d1a" />
+              <rect x="18" y="67.7" width="64" height="5" fill="#0d0d1a" />
+              <rect x="18" y="75.7" width="64" height="6.5" fill="#0d0d1a" />
+              <!-- Circuit Overlays -->
+              <path d="M15,84 L38,68 L62,68 L85,84" stroke="#00f0ff" stroke-width="1.2" fill="none" opacity="0.75" />
+              <circle cx="38" cy="68" r="1.8" fill="#00f0ff" />
+              <circle cx="62" cy="68" r="1.8" fill="#00f0ff" />
+              <path d="M50,15 L50,26" stroke="#00f0ff" stroke-width="1" opacity="0.4" />
+              <path d="M28,32 L40,44" stroke="#00f0ff" stroke-width="1" opacity="0.4" />
+              <path d="M72,32 L60,44" stroke="#00f0ff" stroke-width="1" opacity="0.4" />
+            </svg>
           </div>
 
-          <div>
-            <h4 class="skills-category-title"><span>■</span> Soft Skills</h4>
-            <div class="skills-grid">
-              <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-users"
-                  style="color: var(--neon-pink);"></i> Teamwork</span>
-              <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-comments"
-                  style="color: var(--neon-pink);"></i> Professional Communicator</span>
-              <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-face-smile"
-                  style="color: var(--neon-pink);"></i> Positive Thinker</span>
-              <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-crown"
-                  style="color: var(--neon-pink);"></i> Team Leader</span>
-              <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-bolt"
-                  style="color: var(--neon-pink);"></i> Efficient Worker</span>
+          <div class="hero-text-container">
+            <h1 class="hero-name">GURUKIRUBAKAR.S</h1>
+            <div class="hero-subtitle">
+              <span id="typewriter-text"></span>
+              <span class="typewriter-cursor"></span>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-pink clickable">View Work</a>
+              <a href="#contact" class="btn btn-cyan-outline clickable">Hire Me</a>
             </div>
           </div>
         </div>
 
-        <!-- Education & Internship badges -->
-        <div class="badges-container">
-          <div class="badge-card clickable">
-            <div class="badge-title">🎓 B.E. Engineering</div>
-            <div class="badge-desc">SNS College of Technology</div>
-            <div class="badge-date">2025 – 2029</div>
-          </div>
-          <div class="badge-card clickable">
-            <div class="badge-title">🕹️ Game Dev Intern</div>
-            <div class="badge-desc">YuvaIntern</div>
-            <div class="badge-date">Active</div>
-          </div>
-        </div>
-      </div>
+        <a href="#about" class="scroll-arrow clickable" aria-label="Scroll Down">
+          <i class="fa-solid fa-angle-down"></i>
+        </a>
+      </section>
     </div>
-  </section>
-  </div>
 
-  <!-- SLIDE 2: SERVICES -->
-  <div class="slide" data-slide-index="2" id="slide-services">
-  <section id="services" class="section">
-    <h2 class="section-title">SERVICES</h2>
-    <div class="services-grid">
-      <!-- Card 1 -->
-      <div class="service-card clickable">
-        <img src="service_game_dev.png" class="service-img" alt="Game Development">
-        <h3 class="service-title">Game Development</h3>
-        <p class="service-desc">Indie games built with Unity, from concept to launch</p>
-      </div>
-      <!-- Card 2 -->
-      <div class="service-card clickable">
-        <img src="service_ml_solutions.png" class="service-img" alt="ML Solutions">
-        <h3 class="service-title">ML Solutions</h3>
-        <p class="service-desc">Automated machine learning pipelines for non-experts</p>
-      </div>
-      <!-- Card 3 -->
-      <div class="service-card clickable">
-        <img src="service_cad_design.png" class="service-img" alt="CAD Design">
-        <h3 class="service-title">CAD Design</h3>
-        <p class="service-desc">Precision engineering designs and 3D modelling</p>
-      </div>
-      <!-- Card 4 -->
-      <div class="service-card clickable">
-        <img src="service_research_dev.png" class="service-img" alt="Research &amp; Development">
-        <h3 class="service-title">Research &amp; Development</h3>
-        <p class="service-desc">Experimental tech exploration across hardware and software</p>
-      </div>
-    </div>
-  </section>
-  </div>
+    <!-- SLIDE 1: ABOUT -->
+    <div class="slide" data-slide-index="1" id="slide-about">
+      <section id="about" class="section">
+        <h2 class="section-title">ABOUT ME</h2>
+        <div class="about-grid">
+          <!-- Left Side: Profile Info Card -->
+          <div class="profile-card">
+            <div class="avatar-container">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="50" fill="#14142a" />
+                <circle cx="50" cy="50" r="30" fill="url(#sun-gradient)" />
+                <rect x="18" y="44" width="64" height="2" fill="#14142a" />
+                <rect x="18" y="49" width="64" height="2.5" fill="#14142a" />
+                <rect x="18" y="54.5" width="64" height="3.2" fill="#14142a" />
+                <rect x="18" y="60.7" width="64" height="4" fill="#14142a" />
+                <rect x="18" y="67.7" width="64" height="5" fill="#14142a" />
+                <path d="M20,80 L38,65 L62,65 L80,80" stroke="#00f0ff" stroke-width="1.2" fill="none" />
+                <circle cx="38" cy="65" r="1.5" fill="#00f0ff" />
+                <circle cx="62" cy="65" r="1.5" fill="#00f0ff" />
+              </svg>
+            </div>
+            <h3 class="profile-name">Gurukirubakar S</h3>
+            <span class="profile-role">EEE Student &amp; Dev</span>
+          </div>
 
-  <!-- SLIDE 3: PROJECTS -->
-  <div class="slide" data-slide-index="3" id="slide-projects">
-  <section id="projects" class="section">
-    <h2 class="section-title">PROJECTS<span class="blinking-cursor">_</span></h2>
-    <div class="projects-grid">
-      <!-- Project 1 -->
-      <div class="project-card clickable">
-        <div class="project-card-inner">
-          <div class="project-meta">
-            <h3 class="project-title">Auto-ML Studio</h3>
-            <p class="project-desc">
-              An automated ML platform handling the full pipeline — from data preprocessing and feature engineering to
-              model selection, hyperparameter tuning, and deployment. Makes predictive modeling accessible to
-              non-experts.
+          <!-- Right Side: Bio and Skills -->
+          <div class="bio-container">
+            <p class="bio-text">
+              I am a college student pursuing EEE at SNS College of Technology. I am passionate about making video games
+              from the software side and creating CPUs and GPUs from the hardware side. Hire me for work and I'll make
+              sure
+              to complete it at the finest and leave you satisfied.
             </p>
-            <div class="project-tags">
-              <span class="project-tag">Python</span>
-              <span class="project-tag">Machine Learning</span>
-              <span class="project-tag">Automation</span>
+
+            <!-- Skills -->
+            <div class="skills-section">
+              <div>
+                <h4 class="skills-category-title"><span>■</span> Hard Skills</h4>
+                <div class="skills-grid">
+                  <span class="skill-tag clickable"><i class="fa-brands fa-python" style="color: #4b8bbe;"></i>
+                    Python</span>
+                  <span class="skill-tag clickable"><i class="fa-brands fa-unity"></i> Unity</span>
+                  <span class="skill-tag clickable"><i class="fa-solid fa-drafting-compass" style="color: #ff9f43;"></i>
+                    CAD</span>
+                  <span class="skill-tag clickable"><i class="fa-solid fa-brain" style="color: #9c27b0;"></i> Machine
+                    Learning</span>
+                  <span class="skill-tag clickable"><i class="fa-solid fa-palette" style="color: #e91e63;"></i>
+                    Arts</span>
+                  <span class="skill-tag clickable"><i class="fa-solid fa-microchip" style="color: #4caf50;"></i>
+                    R&amp;D</span>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="skills-category-title"><span>■</span> Soft Skills</h4>
+                <div class="skills-grid">
+                  <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-users"
+                      style="color: var(--neon-pink);"></i> Teamwork</span>
+                  <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-comments"
+                      style="color: var(--neon-pink);"></i> Professional Communicator</span>
+                  <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-face-smile"
+                      style="color: var(--neon-pink);"></i> Positive Thinker</span>
+                  <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-crown"
+                      style="color: var(--neon-pink);"></i> Team Leader</span>
+                  <span class="skill-tag soft-tag clickable"><i class="fa-solid fa-bolt"
+                      style="color: var(--neon-pink);"></i> Efficient Worker</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Education & Internship badges -->
+            <div class="badges-container">
+              <div class="badge-card clickable">
+                <div class="badge-title">🎓 B.E. Engineering</div>
+                <div class="badge-desc">SNS College of Technology</div>
+                <div class="badge-date">2025 – 2029</div>
+              </div>
+              <div class="badge-card clickable">
+                <div class="badge-title">🕹️ Game Dev Intern</div>
+                <div class="badge-desc">YuvaIntern</div>
+                <div class="badge-date">Active</div>
+              </div>
             </div>
           </div>
-          <a href="https://youtu.be/GVnHdHeyFKI" target="_blank" rel="noopener noreferrer"
-            class="project-demo-btn clickable">
-            WATCH DEMO <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 2: SERVICES -->
+    <div class="slide" data-slide-index="2" id="slide-services">
+      <section id="services" class="section">
+        <h2 class="section-title">SERVICES</h2>
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <div class="service-card clickable">
+            <img src="service_game_dev.png" class="service-img" alt="Game Development">
+            <h3 class="service-title">Game Development</h3>
+            <p class="service-desc">Indie games built with Unity, from concept to launch</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="service-card clickable">
+            <img src="service_ml_solutions.png" class="service-img" alt="ML Solutions">
+            <h3 class="service-title">ML Solutions</h3>
+            <p class="service-desc">Automated machine learning pipelines for non-experts</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="service-card clickable">
+            <img src="service_cad_design.png" class="service-img" alt="CAD Design">
+            <h3 class="service-title">CAD Design</h3>
+            <p class="service-desc">Precision engineering designs and 3D modelling</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="service-card clickable">
+            <img src="service_research_dev.png" class="service-img" alt="Research &amp; Development">
+            <h3 class="service-title">Research &amp; Development</h3>
+            <p class="service-desc">Experimental tech exploration across hardware and software</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 3: PROJECTS -->
+    <div class="slide" data-slide-index="3" id="slide-projects">
+      <section id="projects" class="section">
+        <h2 class="section-title">PROJECTS<span class="blinking-cursor">_</span></h2>
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card clickable">
+            <div class="project-card-inner">
+              <div class="project-meta">
+                <h3 class="project-title">Auto-ML Studio</h3>
+                <p class="project-desc">
+                  An automated ML platform handling the full pipeline — from data preprocessing and feature engineering
+                  to
+                  model selection, hyperparameter tuning, and deployment. Makes predictive modeling accessible to
+                  non-experts.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Python</span>
+                  <span class="project-tag">Machine Learning</span>
+                  <span class="project-tag">Automation</span>
+                </div>
+              </div>
+              <a href="https://youtu.be/GVnHdHeyFKI" target="_blank" rel="noopener noreferrer"
+                class="project-demo-btn clickable">
+                WATCH DEMO <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card clickable">
+            <div class="project-card-inner">
+              <div class="project-meta">
+                <h3 class="project-title">Space Hunter</h3>
+                <p class="project-desc">
+                  A retro-inspired arcade shooter — my first indie game. A lone starfighter battles rogue pixelated
+                  spacebots in a charming, addictive, old-school experience built from passion and late-night coding
+                  sessions.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Unity</span>
+                  <span class="project-tag">Game Dev</span>
+                  <span class="project-tag">Indie</span>
+                  <span class="project-tag">Arcade</span>
+                </div>
+              </div>
+              <a href="https://youtu.be/ZWpXBNzF0Dc" target="_blank" rel="noopener noreferrer"
+                class="project-demo-btn clickable">
+                WATCH DEMO <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLIDE 4: CONTACT -->
+    <div class="slide" data-slide-index="4" id="slide-contact">
+      <section id="contact" class="section">
+        <h2 class="section-title">LET'S BUILD SOMETHING</h2>
+        <p class="contact-subtitle">Open to freelance, collaborations, and full-time opportunities.</p>
+
+        <div class="contact-pills-container">
+          <a href="mailto:gurukirubakarsivakumar@gmail.com" class="contact-pill clickable">
+            <i class="fa-solid fa-envelope"></i> gurukirubakarsivakumar@gmail.com
+          </a>
+          <a href="https://linkedin.com/in/gurukirubakar-sivakumar" target="_blank" rel="noopener noreferrer"
+            class="contact-pill clickable">
+            <i class="fa-brands fa-linkedin"></i> linkedin.com/in/gurukirubakar-sivakumar
+          </a>
+          <a href="https://github.com/indiangru007" target="_blank" rel="noopener noreferrer"
+            class="contact-pill clickable">
+            <i class="fa-brands fa-github"></i> github.com/indiangru007
           </a>
         </div>
-      </div>
+      </section>
 
-      <!-- Project 2 -->
-      <div class="project-card clickable">
-        <div class="project-card-inner">
-          <div class="project-meta">
-            <h3 class="project-title">Space Hunter</h3>
-            <p class="project-desc">
-              A retro-inspired arcade shooter — my first indie game. A lone starfighter battles rogue pixelated
-              spacebots in a charming, addictive, old-school experience built from passion and late-night coding
-              sessions.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">Unity</span>
-              <span class="project-tag">Game Dev</span>
-              <span class="project-tag">Indie</span>
-              <span class="project-tag">Arcade</span>
-            </div>
-          </div>
-          <a href="https://youtu.be/ZWpXBNzF0Dc" target="_blank" rel="noopener noreferrer"
-            class="project-demo-btn clickable">
-            WATCH DEMO <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p class="footer-text">© 2025 Gurukirubakar.S — Built with <span>passion</span></p>
+      </footer>
     </div>
-  </section>
-  </div>
-
-  <!-- SLIDE 4: CONTACT -->
-  <div class="slide" data-slide-index="4" id="slide-contact">
-  <section id="contact" class="section">
-    <h2 class="section-title">LET'S BUILD SOMETHING</h2>
-    <p class="contact-subtitle">Open to freelance, collaborations, and full-time opportunities.</p>
-
-    <div class="contact-pills-container">
-      <a href="mailto:gurukirubakarsivakumar@gmail.com" class="contact-pill clickable">
-        <i class="fa-solid fa-envelope"></i> gurukirubakarsivakumar@gmail.com
-      </a>
-      <a href="https://linkedin.com/in/gurukirubakar-sivakumar" target="_blank" rel="noopener noreferrer"
-        class="contact-pill clickable">
-        <i class="fa-brands fa-linkedin"></i> linkedin.com/in/gurukirubakar-sivakumar
-      </a>
-      <a href="https://github.com/indiangru007" target="_blank" rel="noopener noreferrer"
-        class="contact-pill clickable">
-        <i class="fa-brands fa-github"></i> github.com/indiangru007
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <p class="footer-text">© 2025 Gurukirubakar.S — Built with <span>passion</span></p>
-  </footer>
-  </div>
 
   </div> <!-- end .slide-wrapper -->
 
@@ -1953,10 +1967,47 @@
 
     // --- KEYBOARD NAVIGATION ---
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      // Ignore key events when user is typing in forms/inputs
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) {
+        return;
+      }
+
+      const activeSlide = slides[currentSlide];
+      const isAtTop = activeSlide.scrollTop <= 0;
+      const isAtBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!isAtBottom) {
+          activeSlide.scrollBy({ top: 50, behavior: 'auto' });
+        } else {
+          goToSlide(currentSlide + 1, 'forward');
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!isAtTop) {
+          activeSlide.scrollBy({ top: -50, behavior: 'auto' });
+        } else {
+          goToSlide(currentSlide - 1, 'backward');
+        }
+      } else if (e.key === 'PageDown') {
+        e.preventDefault();
+        if (!isAtBottom) {
+          activeSlide.scrollBy({ top: activeSlide.clientHeight - 40, behavior: 'smooth' });
+        } else {
+          goToSlide(currentSlide + 1, 'forward');
+        }
+      } else if (e.key === 'PageUp') {
+        e.preventDefault();
+        if (!isAtTop) {
+          activeSlide.scrollBy({ top: -(activeSlide.clientHeight - 40), behavior: 'smooth' });
+        } else {
+          goToSlide(currentSlide - 1, 'backward');
+        }
+      } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         goToSlide(currentSlide + 1, 'forward');
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goToSlide(currentSlide - 1, 'backward');
       } else if (e.key === 'Home') {
@@ -1969,23 +2020,49 @@
     });
 
     // --- TOUCH / SWIPE NAVIGATION ---
+    let touchStartX = 0;
     let touchStartY = 0;
+    let touchEndX = 0;
     let touchEndY = 0;
-    const SWIPE_THRESHOLD = 60;
+    const SWIPE_THRESHOLD = 50;
 
     window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
       touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     window.addEventListener('touchend', (e) => {
-      touchEndY = e.changedTouches[0].screenY;
-      const diff = touchStartY - touchEndY;
+      // Do not transition slides if mobile navigation menu is open
+      if (nav.classList.contains('open')) return;
 
-      if (Math.abs(diff) >= SWIPE_THRESHOLD) {
-        if (diff > 0) {
-          goToSlide(currentSlide + 1, 'forward');
-        } else {
-          goToSlide(currentSlide - 1, 'backward');
+      touchEndX = e.changedTouches[0].screenX;
+      touchEndY = e.changedTouches[0].screenY;
+
+      const diffX = touchStartX - touchEndX;
+      const diffY = touchStartY - touchEndY;
+
+      // Check if swipe is primarily horizontal or vertical
+      if (Math.abs(diffX) > Math.abs(diffY)) {
+        // Horizontal swipe (Immediate slide transition)
+        if (Math.abs(diffX) >= SWIPE_THRESHOLD) {
+          if (diffX > 0) {
+            goToSlide(currentSlide + 1, 'forward');
+          } else {
+            goToSlide(currentSlide - 1, 'backward');
+          }
+        }
+      } else {
+        // Vertical swipe (Only transition when reaching scroll boundaries)
+        if (Math.abs(diffY) >= SWIPE_THRESHOLD) {
+          const activeSlide = slides[currentSlide];
+          const isAtTop = activeSlide.scrollTop <= 0;
+          const isAtBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
+
+          if (diffY > 0 && isAtBottom) {
+            goToSlide(currentSlide + 1, 'forward');
+          } else if (diffY < 0 && isAtTop) {
+            goToSlide(currentSlide - 1, 'backward');
+          }
         }
       }
     }, { passive: true });
